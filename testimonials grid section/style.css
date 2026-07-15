@@ -20,6 +20,8 @@ html {
 body {
   margin: 0;
   padding: 73px 35px;
+  display: flex;
+  flex-direction: column;
 }
 
 .user-profile {
@@ -120,6 +122,10 @@ body {
 
 .feedback-item:nth-of-type(3) .quote {
   color: var(--grey-400);
+}
+
+.attribution {
+  margin-top: 40px;
 }
 
 @media (min-width: 768px) {
