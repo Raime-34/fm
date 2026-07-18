@@ -1,31 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Meet landing page</title>
-</head>
-<body>
-  Meet makes it easy to connect with others face-to-face virtually and collaborate across any device.
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
 
-  Download v1.3
-  What is it?
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
 
-  01
-  Built for modern use
+    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/8.0.1/normalize.css">
 
-  Smarter meetings, all in one place
+    <link rel="stylesheet" href="style.css">
 
-  Send messages, share files, show your screen, and record your meetings — all in one 
-  workspace. Control who can join with invite-only team access, data encryption, and data export.
+    <title>Frontend Mentor | Meet landing page</title>
+  </head>
 
-  02
-  Experience more together
-  Stay connected with reliable HD meetings and unlimited one-on-one and group video sessions.
-
-  Download v1.3
-</body>
+  <body>
+    <div class="content">
+      <img class="logo" src="assets/logo.svg" alt="meet's logo">
+      <div class="header">
+        <picture class="image-hero">
+          <source media="(min-width: 1440px)" srcset="assets/desktop/image-hero-left.png">
+          <img src="assets/tablet/image-hero.png" alt="Our users">
+        </picture>
+        <div class="about">
+          <h1>Group Chat for Everyone</h1>
+          <p>
+            Meet makes it easy to connect with others face-to-face virtually and
+            collaborate across any device.
+          </p>
+          <div class="buttons">
+            <button class="button-cyan">Download v1.3</button>
+            <button class="button-purple">What is it?</button>
+          </div>
+        </div>
+        <picture>
+          <source media="(min-width: 1440px)" srcset="assets/desktop/image-hero-right.png">
+          <img src="assets/tablet/image-hero.png" alt="Our users">
+        </picture>
+      </div>
+      <div class="about-footer">01</div>
+      <div class="about">
+        <div class="our-user-images">
+          <div class="user-image"></div>
+          <div class="user-image"></div>
+          <div class="user-image"></div>
+          <div class="user-image"></div>
+        </div>
+        <h3>Built for modern use</h3>
+        <h2>
+          Smarter meetings, all in
+          one place
+        </h2>
+        <p>
+          Send messages, share files, show your screen, and record your
+          meetings — all in one workspace. Control who can join with invite-only team
+          access, data encryption, and data export.
+        </p>
+      </div>
+      <div class="about-footer">02</div>
+      <div class="about">
+        <h2>Experience more together</h2>
+        <p>
+          Stay connected with reliable HD meetings and unlimited one-on-one and group video
+          sessions.
+        </p>
+        <button class="button-purple">Download v1.3</button>
+      </div>
+    </div>
+  </body>
 </html>

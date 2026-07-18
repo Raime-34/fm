@@ -1,0 +1,244 @@
+:root {
+    --cyan-600: #4D96A9;
+    --cyan-300: #8FE3F9;
+    --purple-600: #855FB1;
+    --purple-300: #D9B8FF;
+    --slate--900: #28283D;
+    --slate-600: #87879D;
+    --slate-300: #D1D1DF;
+    --white: #FAFAFA;
+}
+
+html {
+    font-size: 16px;
+    font-family: "Red Hat Display", sans-serif;
+    text-align: center;
+}
+
+body {
+    /* padding-top: 48px; */
+    margin: 0;
+    /* height: 100vh; */
+}
+
+.logo {
+    margin-top: 48px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    height: 100%;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-hero {
+    width: clamp(433px, 106vw, 2000px);
+}
+
+.header>picture:last-child {
+    display: none;
+}
+
+.about {
+    padding: 64px 32px;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: 900;
+    max-width: 270px;
+}
+
+p {
+    color: var(--slate-600);
+    max-width: 450px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+button {
+    font-weight: 900;
+    padding: 16px 40px;
+    border-radius: 29px;
+    border-color: transparent;
+    color: var(--white);
+    max-width: 193px;
+    box-sizing: content-box;
+    flex-shrink: 0;
+}
+
+.button-cyan {
+    background: var(--cyan-600);
+}
+
+.button-purple {
+    background: var(--purple-600);
+}
+
+.about-footer {
+    border: 1px solid var(--slate-300);
+    background: var(--white);
+    padding: 16px 19px;
+    border-radius: 50%;
+    margin-top: 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.about-footer::before {
+    content: "";
+    background: var(--slate-300);
+    width: 1px;
+    height: 80px;
+    display: block;
+    position: absolute;
+    top: -80px;
+    right: 0;
+    left: 0;
+    margin: auto;
+}
+
+h3 {
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--cyan-600);
+    letter-spacing: 4px;
+}
+
+h2 {
+    font-size: 32px;
+    color: var(--slate--900);
+}
+
+.our-user-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 64px;
+}
+
+.user-image {
+    min-width: 147px;
+    height: clamp(144px, 33vw, 256px);
+    width: clamp(144px, 33vw, 256px);
+    border-radius: 8px;
+    background: whitesmoke;
+    background-size: contain;
+    position: relative;
+    overflow: hidden;
+}
+
+.user-image::before {
+    content: "";
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-repeat: no-repeat;
+}   
+
+.user-image:nth-of-type(1)::before {
+    background-image: url(assets/desktop/image-woman-in-videocall.jpg);
+}
+
+.user-image:nth-of-type(2)::before {
+    background-image: url(assets/desktop/image-women-videochatting.jpg);
+}
+
+.user-image:nth-of-type(3)::before {
+    background-image: url(assets/desktop/image-men-in-meeting.jpg);
+}
+
+.user-image:nth-of-type(4)::before {
+    background-image: url(assets/desktop/image-man-texting.jpg);
+}
+
+.content>.about:nth-last-child(1 of .about) {
+    background: var(--cyan-600);
+    position: relative;
+    width: 100%;
+    max-width: none;
+}
+
+.content>.about:nth-last-child(1 of .about) :not(:is(::before)) {
+    color: var(--white);
+    z-index: 2;
+    position: relative;
+}
+
+:nth-last-child(1 of .about-footer) {
+    margin-bottom: -26px;
+}
+
+.content>.about:nth-last-child(1 of .about)::before {
+    content: "";
+    position: absolute;
+    background-image: url(assets/mobile/image-footer.jpg);
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    opacity: 0.15;
+    max-width: 1120px;
+    right: auto;
+    left: auto;
+    mask-image: linear-gradient(to right, transparent 5%, black 20%, black 80%, transparent 95%);
+}
+
+@media (min-width: 768px) {
+    .our-user-images {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .user-image {
+        height: clamp(144px, 20vw, 256px);
+        width: clamp(144px, 20vw, 256px);
+    }
+
+    .buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .content>.about:nth-last-child(1 of .about)::before {
+        background-image: url(assets/tablet/image-footer.jpg);
+        
+    }
+}
+
+@media (min-width: 1440px) {
+    .header {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .header>picture:last-child {
+        display: block;
+    }
+
+    .image-hero {
+        width: fit-content;
+    }
+}
