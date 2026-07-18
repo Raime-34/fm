@@ -39,7 +39,7 @@ body {
     align-items: center;
 }
 
-.image-hero {
+.image-hero>img {
     width: clamp(433px, 106vw, 2000px);
 }
 
@@ -88,8 +88,16 @@ button {
     background: var(--cyan-600);
 }
 
+.button-cyan:is(:hover, :focus) {
+    background: #71C0D4;
+}
+
 .button-purple {
     background: var(--purple-600);
+}
+
+.button-purple:is(:hover, :focus) {
+    background: #B18BDD;
 }
 
 .about-footer {
@@ -224,7 +232,6 @@ h2 {
 
     .content>.about:nth-last-child(1 of .about)::before {
         background-image: url(assets/tablet/image-footer.jpg);
-        
     }
 }
 
@@ -238,7 +245,13 @@ h2 {
         display: block;
     }
 
-    .image-hero {
+    .image-hero>img{
         width: fit-content;
+    }
+
+    .content>.about:nth-last-child(1 of .about) {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
     }
 }
