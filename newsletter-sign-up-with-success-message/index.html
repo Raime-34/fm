@@ -1,52 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png" />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet" />
 
-  <!-- Sign-up form start -->
+    <title>Frontend Mentor | Newsletter sign-up form with success message</title>
 
-  Stay updated!
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 0.6875rem;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
 
-  Join 60,000+ product managers receiving monthly updates on:
+    <link
+      rel="stylesheet"
+      href="https://necolas.github.io/normalize.css/8.0.1/normalize.css" />
 
-  Product discovery and building what matters
-  Measuring to ensure updates are a success
-  And much more!
+    <link
+      rel="stylesheet"
+      href="style.css" />
 
-  Email address
-  email@company.com
+    <script
+      defer
+      src="index.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="form-card">
+        <picture>
+          <source
+            media="(min-width: 1440px)"
+            srcset="./assets/images/illustration-sign-up-desktop.svg" />
+          <source
+            media="(min-width: 768px)"
+            srcset="./assets/images/illustration-sign-up-tablet.svg" />
+          <img
+            src="./assets/images/illustration-sign-up-mobile.svg"
+            alt="Some picture" />
+        </picture>
+        <div class="form-card-body">
+          <!-- Sign-up form start -->
+          <div class="form-card-body-info">
+            <h1>Stay updated!</h1>
+            <p>Join 60,000+ product managers receiving monthly updates on:</p>
+            <ul>
+              <li>Product discovery and building what matters</li>
+              <li>Measuring to ensure updates are a success</li>
+              <li>And much more!</li>
+            </ul>
+          </div>
+          <form action="#">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              required
+              placeholder="email@company.com" />
+            <button type="submit">Subscribe to monthly newsletter</button>
+          </form>
+          <!-- Sign-up form end -->
+          <!-- Success message start -->
 
-  Subscribe to monthly newsletter
+          <!-- Success message end -->
+        </div>
+      </div>
+      <div class="success-card">
+        <div class="success-card-body">
+          <div class="success-card-info">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="64"
+              height="64"
+              viewBox="0 0 64 64">
+              <defs>
+                <linearGradient
+                  id="a"
+                  x1="100%"
+                  x2="0%"
+                  y1="0%"
+                  y2="100%">
+                  <stop
+                    offset="0%"
+                    stop-color="#FF6A3A" />
+                  <stop
+                    offset="100%"
+                    stop-color="#FF527B" />
+                </linearGradient>
+              </defs>
+              <g fill="none">
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="32"
+                  fill="url(#a)" />
+                <path
+                  stroke="#FFF"
+                  stroke-width="4"
+                  d="m18.286 34.686 8.334 7.98 19.094-18.285" />
+              </g>
+            </svg>
+            <h1>Thanks for subscribing!</h1>
+            <p>
+              A confirmation email has been sent to <span class="email-placeholder"></span>. Please open it and click the button inside to
+              confirm your subscription.
+            </p>
+          </div>
+          <button id="dismiss-btn">Dismiss message</button>
+        </div>
+      </div>
+    </main>
 
-  <!-- Sign-up form end -->
-
-  <!-- Success message start -->
-
-  Thanks for subscribing!
-
-  A confirmation email has been sent to ash@loremcompany.com. 
-  Please open it and click the button inside to confirm your subscription.
-
-  Dismiss message
-
-  <!-- Success message end -->
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+    <footer class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. Coded by <a href="#">Your Name Here</a>.
+    </footer>
+  </body>
 </html>
