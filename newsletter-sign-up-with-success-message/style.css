@@ -3,6 +3,8 @@
   --blue-800: #242742;
   --blue-700: #36384d;
   --red: #ff6155;
+  --gradient-left: #ff6a3a;
+  --gradient-rigth: #ff527b;
 }
 
 body {
@@ -61,6 +63,16 @@ form label {
   font-weight: 800;
   font-size: 12px;
   margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.not-valid-email-prompt {
+  display: none;
+}
+
+.not-valid-email-prompt-active {
+  display: block;
 }
 
 input {
@@ -74,6 +86,11 @@ button {
   background-color: var(--blue-800);
   color: white;
   border: none;
+}
+
+button:hover,
+button:focus {
+  background-image: linear-gradient(to left, var(--gradient-rigth), var(--gradient-left));
 }
 
 input,
@@ -137,7 +154,7 @@ li::before {
   align-content: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 630px) {
   body {
     background-color: var(--blue-700);
   }
@@ -151,6 +168,15 @@ li::before {
     background-color: white;
     border-radius: 36px;
     padding: 40px;
+    gap: calc(100vw * 0.052);
+  }
+
+  picture {
+    align-self: center;
+  }
+
+  .form-card-body {
+    gap: calc(100vw * 0.052);
   }
 
   main {
@@ -186,16 +212,19 @@ li::before {
 @media (min-width: 1440px) {
   .form-card {
     flex-direction: row-reverse;
+    align-items: center;
     max-width: 904px;
-    gap: 64px;
-    max-height: 641px;
+    max-height: calc(100vw * 0.445);
+    gap: calc(100vw * 0.044);
+    padding: 32px;
   }
 
   img {
-    max-height: 593px;
+    max-height: calc(100vw * 0.412);
   }
 
   .form-card-body {
-    margin: 72px 0;
+    margin-top: calc(100vw * 0.05);
+    max-height: calc(100vw * 0.412);
   }
 }
