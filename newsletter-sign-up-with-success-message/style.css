@@ -3,8 +3,9 @@
   --blue-800: #242742;
   --blue-700: #36384d;
   --red: #ff6155;
+  --red-100: #ffc7c3;
   --gradient-left: #ff6a3a;
-  --gradient-rigth: #ff527b;
+  --gradient-right: #ff527b;
 }
 
 body {
@@ -87,6 +88,12 @@ input {
   border: 1px solid var(--grey);
 }
 
+.input-incorrect-value {
+  background-color: var(--red-100);
+  border-color: var(--red);
+  color: var(--red);
+}
+
 button {
   padding: 16px 0px;
   background-color: var(--blue-800);
@@ -96,7 +103,7 @@ button {
 
 button:hover,
 button:focus {
-  background-image: linear-gradient(to left, var(--gradient-rigth), var(--gradient-left));
+  background-image: linear-gradient(to left, var(--gradient-right), var(--gradient-left));
 }
 
 input,

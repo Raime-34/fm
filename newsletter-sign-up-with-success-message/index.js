@@ -6,6 +6,7 @@ const successCard = document.querySelector(".success-card");
 const emailPlaceholder = document.querySelector(".email-placeholder");
 const prompt = document.querySelector(".not-valid-email-prompt");
 const red = getComputedStyle(document.documentElement).getPropertyValue("--red").trim();
+const emailField = document.querySelector("#email");
 
 const validate = new JustValidate("#form", {
   errorLabelStyle: {
@@ -24,6 +25,7 @@ validate
   )
   .onFail((event) => {
     prompt.classList.add("not-valid-email-prompt-active");
+    emailField.classList.add("input-incorrect-value");
   })
   .onSuccess((event) => {
     emailPlaceholder.textContent = event.target.elements.email.value;
@@ -32,8 +34,6 @@ validate
     main.classList.add("main-success");
     event.target.reset();
   });
-
-function handleForm(event) {}
 
 function handleDismiss() {
   formCard.classList.remove("form-card-inactive");
