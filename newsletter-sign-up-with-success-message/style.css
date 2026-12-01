@@ -20,6 +20,11 @@ main {
   flex: 1;
 }
 
+picture {
+  display: flex;
+  justify-content: center;
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -214,8 +219,8 @@ li::before {
     flex-direction: row-reverse;
     align-items: center;
     max-width: 904px;
-    max-height: calc(100vw * 0.445);
-    gap: calc(100vw * 0.044);
+    max-height: calc(100vw * 0.59);
+    gap: 64px;
     padding: 32px;
   }
 
