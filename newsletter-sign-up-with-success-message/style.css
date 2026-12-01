@@ -78,6 +78,7 @@ form label {
 
 .not-valid-email-prompt-active {
   display: block;
+  color: var(--red);
 }
 
 input {

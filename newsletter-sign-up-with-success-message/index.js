@@ -4,15 +4,36 @@ const main = document.querySelector("main");
 const formCard = document.querySelector(".form-card");
 const successCard = document.querySelector(".success-card");
 const emailPlaceholder = document.querySelector(".email-placeholder");
+const prompt = document.querySelector(".not-valid-email-prompt");
+const red = getComputedStyle(document.documentElement).getPropertyValue("--red").trim();
 
-function handleForm(event) {
-  event.preventDefault();
-  formCard.classList.add("form-card-inactive");
-  successCard.classList.add("success-card-active");
-  main.classList.add("main-success");
-  emailPlaceholder.innerText = event.target.elements.email.value;
-  event.target.reset();
-}
+const validate = new JustValidate("#form", {
+  errorLabelStyle: {
+    color: red,
+  },
+});
+
+validate
+  .addField(
+    "#email",
+    [
+      { rule: "required", errorMessage: "Valid email required" },
+      { rule: "email", errorMessage: "Valid email required" },
+    ],
+    { errorsContainer: ".not-valid-email-prompt" },
+  )
+  .onFail((event) => {
+    prompt.classList.add("not-valid-email-prompt-active");
+  })
+  .onSuccess((event) => {
+    emailPlaceholder.textContent = event.target.elements.email.value;
+    formCard.classList.add("form-card-inactive");
+    successCard.classList.add("success-card-active");
+    main.classList.add("main-success");
+    event.target.reset();
+  });
+
+function handleForm(event) {}
 
 function handleDismiss() {
   formCard.classList.remove("form-card-inactive");
@@ -20,5 +41,5 @@ function handleDismiss() {
   main.classList.remove("main-success");
 }
 
-document.querySelector("form").addEventListener("submit", handleForm);
+// document.querySelector("form").addEventListener("submit", handleForm);
 document.querySelector("#dismiss-btn").addEventListener("click", handleDismiss);
