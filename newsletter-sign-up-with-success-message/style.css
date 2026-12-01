@@ -104,6 +104,7 @@ button {
 button:hover,
 button:focus {
   background-image: linear-gradient(to left, var(--gradient-right), var(--gradient-left));
+  box-shadow: 0 0 30px 5px var(--red);
 }
 
 input,
