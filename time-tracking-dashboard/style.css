@@ -10,11 +10,13 @@
   --purple-600: #5747ea;
   --purple-500: #7078c9;
 
-  --blue-300: #55c2e6;
-  --pink-400: #ff5e7d;
-  --green-400: #4bcf82;
-  --yellow-300: #f1c75b;
-  --grey-200: #d8d8d8;
+  --background-play: #55c2e6;
+  --background-study: #ff5e7d;
+  --background-exercise: #4bcf82;
+  --background-self-care: #f1c75b;
+  --background-grey-200: #d8d8d8;
+  --background-work: #ff8b64;
+  --background-social: #7335d2;
 }
 
 body {
@@ -89,7 +91,7 @@ ul {
 
 .activity-card {
   background-color: white;
-  padding-top: 38px;
+  padding-top: calc(100vw * 0.1);
   position: relative;
   isolation: isolate;
 }
@@ -124,11 +126,13 @@ ul {
 
 .activuty-card-body::before {
   content: "";
-  /* background-image: url("./images/icon-work.svg"); */
+  background-image: var(--icon);
   width: calc(100vw * 0.208);
   height: calc(100vw * 0.208);
   position: absolute;
   right: calc(100vw * 0.05);
   top: calc(-100vw * 0.03);
   z-index: -1;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
