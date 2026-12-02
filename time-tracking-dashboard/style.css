@@ -1,0 +1,134 @@
+:root {
+  --navy-950: #0e1323;
+  --navy-900: #1c204b;
+  --navy-800: #33397a;
+  --navy-200: #bbc0ff;
+
+  --orange-300: #ff8b64;
+
+  --purple-700: #7335d2;
+  --purple-600: #5747ea;
+  --purple-500: #7078c9;
+
+  --blue-300: #55c2e6;
+  --pink-400: #ff5e7d;
+  --green-400: #4bcf82;
+  --yellow-300: #f1c75b;
+  --grey-200: #d8d8d8;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--navy-950);
+  color: white;
+  font-size: 1.125rem;
+  font-family: "Rubik";
+  font-weight: lighter;
+}
+
+main {
+  flex: 1;
+}
+
+.profile-info {
+  display: flex;
+  background-color: var(--purple-600);
+  padding: calc(100vw * 0.05);
+  gap: calc(100vw * 0.064);
+  align-items: center;
+}
+
+.profile-info-img {
+  width: calc(100vw * 0.17);
+  min-width: 64px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+ul {
+  padding: 0;
+}
+
+.dashboard {
+  margin: 81px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(100vw * 0.064);
+}
+
+.dashboard-card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.dashboard-header {
+  background-color: var(--navy-900);
+}
+
+.timeframe-switcher {
+  display: flex;
+  list-style: none;
+  justify-content: space-around;
+  color: var(--purple-500);
+}
+
+.profile-info-about {
+  display: flex;
+  flex-direction: column;
+  gap: calc(100vw * 0.02);
+  font-size: 0.94rem;
+  color: var(--navy-200);
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.activity-card {
+  background-color: white;
+  padding-top: 38px;
+  position: relative;
+  isolation: isolate;
+}
+
+.activuty-card-body {
+  background-color: var(--navy-900);
+  padding: calc(100vw * 0.064);
+  display: flex;
+  flex-direction: column;
+  gap: calc(100vw * 0.021);
+}
+
+.activity-card-header,
+.activity-hours {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.activity-card-header-title {
+  font-weight: 500;
+}
+
+.current-hours {
+  font-size: 2rem;
+}
+
+.previous-hours {
+  font-size: 0.94rem;
+  color: var(--navy-200);
+}
+
+.activuty-card-body::before {
+  content: "";
+  /* background-image: url("./images/icon-work.svg"); */
+  width: calc(100vw * 0.208);
+  height: calc(100vw * 0.208);
+  position: absolute;
+  right: calc(100vw * 0.05);
+  top: calc(-100vw * 0.03);
+  z-index: -1;
+}
