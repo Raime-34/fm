@@ -38,29 +38,66 @@ function composeActivityHeader(titleName) {
   const header = document.createElement("header");
   header.classList.add("activity-card-header");
 
-  const title = document.createElement("span");
-  title.classList.add("activity-card-header-title");
-  title.innerText = titleName;
+  const title = Object.assign(document.createElement("span"), {
+    className: "activity-card-header-title",
+    innerText: titleName,
+  });
+  const menu = Object.assign(document.createElement("img"), {
+    src: "./images/icon-ellipsis.svg",
+    alt: "",
+  });
 
   header.appendChild(title);
+  header.appendChild(menu);
 
   return header;
 }
 
 function composeActivityHours(timeframes) {
   const hours = Object.assign(document.createElement("div"), { className: "activity-hours" });
-  hours.appendChild(
+
+  for (const key of Object.keys(timeframes)) {
+    hours.appendChild(composeFrameInfo(key, timeframes[key]));
+  }
+
+  return hours;
+}
+
+function composeFrameInfo(framePeriod, info) {
+  const conteiner = Object.assign(document.createElement("div"), {
+    className: "activity-hours-info",
+  });
+  if (framePeriod == "daily") {
+    conteiner.classList.add("activity-hours-info-active");
+  }
+  conteiner.dataset.period = framePeriod;
+
+  conteiner.appendChild(
     Object.assign(document.createElement("span"), {
       className: "current-hours",
-      innerText: `${timeframes.daily.current}hrs`,
+      innerText: `${composeHoursString(info.current)}`,
     }),
   );
-  hours.appendChild(
+  let previousPrefix = "Yesterday";
+  switch (framePeriod) {
+    case "weekly":
+      previousPrefix = "Last week";
+      break;
+    case "monthly":
+      previousPrefix = "Last month";
+      break;
+  }
+  const previous = info.previous;
+  conteiner.appendChild(
     Object.assign(document.createElement("span"), {
       className: "previous-hours",
-      innerText: `Yesterday - ${timeframes.daily.previous}${timeframes.daily.previous > 1 ? "hrs" : "hr"}`,
+      innerText: `${previousPrefix} - ${composeHoursString(previous)}`,
     }),
   );
 
-  return hours;
+  return conteiner;
+}
+
+function composeHoursString(value) {
+  return `${value}${value > 1 ? "hrs" : "hr"}`;
 }
