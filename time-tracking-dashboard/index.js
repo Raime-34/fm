@@ -4,18 +4,18 @@ const dashboard = document.querySelector(".dashboard");
 
 fetch("data.json").then(populateDashboard);
 
-const periods = document.querySelectorAll(".timeframe-switcher > li");
-periods.forEach((period) => {
-  period.addEventListener("click", () => {
+const timeframeOptions = document.querySelectorAll(".timeframe-switcher > li");
+timeframeOptions.forEach((timeframeOption) => {
+  timeframeOption.addEventListener("click", () => {
     removeActiveInfo();
-    period.classList.add("active-period");
-    setActiveInfo(period.innerText.toLowerCase());
+    timeframeOption.classList.add("active-period");
+    setActiveInfo(timeframeOption.innerText.toLowerCase());
   });
 });
 
 function removeActiveInfo() {
-  periods.forEach((period) => {
-    period.classList.remove("active-period");
+  timeframeOptions.forEach((timeframeOption) => {
+    timeframeOption.classList.remove("active-period");
   });
 
   document.querySelectorAll(".activity-hours-info-active").forEach((info) => {
