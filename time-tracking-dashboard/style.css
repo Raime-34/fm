@@ -34,6 +34,10 @@ main {
   flex: 1;
 }
 
+.timeframe-switcher > li {
+  cursor: pointer;
+}
+
 .profile-info {
   display: flex;
   background-color: var(--purple-600);
