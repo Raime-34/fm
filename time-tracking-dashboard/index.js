@@ -4,6 +4,31 @@ const dashboard = document.querySelector(".dashboard");
 
 fetch("data.json").then(populateDashboard);
 
+const periods = document.querySelectorAll(".timeframe-switcher > li");
+periods.forEach((period) => {
+  period.addEventListener("click", () => {
+    removeActiveInfo();
+    period.classList.add("active-period");
+    setActiveInfo(period.innerText.toLowerCase());
+  });
+});
+
+function removeActiveInfo() {
+  periods.forEach((period) => {
+    period.classList.remove("active-period");
+  });
+
+  document.querySelectorAll(".activity-hours-info-active").forEach((info) => {
+    info.classList.remove("activity-hours-info-active");
+  });
+}
+
+function setActiveInfo(currentPeriod) {
+  document.querySelectorAll(`.activity-hours-info[data-period="${currentPeriod}"]`).forEach((info) => {
+    info.classList.add("activity-hours-info-active");
+  });
+}
+
 async function populateDashboard(data) {
   const parsedData = await data.json();
   parsedData.forEach((acivityInfo) => {
