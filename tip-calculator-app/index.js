@@ -13,6 +13,11 @@ customTip.addEventListener("focus", (event) => {
   if (radio) radio.checked = true;
 });
 
+document.querySelector(".result button").addEventListener("click", () => {
+  form.reset();
+  resetResult();
+});
+
 form.addEventListener("input", async (event) => {
   const field = event.target;
   if (!(field instanceof HTMLInputElement)) return;
