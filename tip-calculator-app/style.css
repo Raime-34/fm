@@ -198,3 +198,59 @@ header {
   font-size: 1.6rem;
   font-weight: 800;
 }
+
+@media (min-width: 570px) {
+  .attribution {
+    display: block;
+    /* margin-top: auto; */
+  }
+
+  .calculator {
+    max-width: 608px;
+    border-radius: 25px;
+    padding: 48px 80px;
+    box-sizing: border-box;
+  }
+
+  main {
+    align-items: center;
+    gap: 41px;
+    justify-content: center;
+  }
+
+  header {
+    flex: none;
+  }
+
+  body {
+    justify-content: center;
+  }
+
+  .tip-selector {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .calculator {
+    max-width: 920px;
+    flex-direction: row;
+    padding: 32px;
+    gap: 48px;
+  }
+
+  form {
+    width: 55%;
+  }
+
+  .result {
+    width: 45%;
+    justify-content: space-between;
+  }
+
+  .result > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
